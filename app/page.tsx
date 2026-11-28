@@ -166,8 +166,7 @@ async function subscribeToPush() {
     const newSubscription =
       await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey:
-          urlBase64ToUint8Array(publicKey),
+        applicationServerKey:publicKey,
       });
 
     setSubscription(newSubscription);
