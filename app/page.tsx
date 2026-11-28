@@ -109,10 +109,14 @@ async function sendRemoteNotification() {
   }
 
   try {
+    const token = window.prompt("Enter Push Lab test token");
+
+if (!token) return;
     const response = await fetch("/api/push/send", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(subscription.toJSON()),
     });
